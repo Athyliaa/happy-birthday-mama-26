@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tap the Heart 💖</title>
+
+<!-- Pixel font -->
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+
+<style>
+/* BODY FLEX LAYOUT FOR FOOTER FIX */
+body {
+    font-family: "Poppins", sans-serif;
+    background: #ffe6ec;
+    margin: 0;
+    padding: 0;
+    color: #d14f6d;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* full viewport height */
+}
+
+/* Pixel font */
+.pixel-font {
+    font-family: 'Silkscreen', cursive;
+    letter-spacing: 1px;
+}
+
+/* Header */
+header {
+    background: #ffb6c9;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 24px;
+    border-bottom: 4px solid #ff8aaa;
+}
+
+/* Container fills space between header and footer */
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+
+    flex: 1; /* push footer down */
+}
+
+/* Heart */
+#heart {
+    font-size: 150px; /* bigger heart */
+    color: #ff4f79;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    outline: none;
+}
+
+#heart:hover {
+    transform: scale(1.2);
+}
+
+/* Surprise message */
+#surprise {
+    font-size: 20px;
+    margin-top: 25px;
+    color: #c63f5c;
+    display: none; /* hidden initially */
+    transition: opacity 0.5s;
+}
+
+/* Footer */
+footer {
+    background: #ffb6c9;
+    text-align: center;
+    padding: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+.btn {
+    display: block;
+    text-decoration: none;
+    background: #ff8aaa;
+    color: white;
+    padding: 14px;
+    border-radius: 25px;
+    margin: 25px auto 0;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ff6e8d;
+    box-shadow: 0 3px 10px rgba(255, 120, 150, 0.4);
+}
+
+@media (max-width: 600px) {
+    #heart {
+        font-size: 120px;
+    }
+    #surprise {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="pixel-font">
+    Tap the Heart 💖
+</header>
+
+<div class="container">
+
+    <p class="pixel-font">Click the heart below to see a surprise!</p>
+
+    <!-- HEART -->
+    <div id="heart" tabindex="0">💖</div>
+
+    <!-- SURPRISE MESSAGE -->
+    <div id="surprise" class="pixel-font">
+         Happy Birthday, Mama! <br>
+        You are the most amazing mom in the world! ♡ 
+    </div>
+
+    <a href="index.html" class="btn pixel-font">⟵ Back Home</a>
+
+</div>
+
+<script>
+const heart = document.getElementById('heart');
+const surprise = document.getElementById('surprise');
+
+heart.addEventListener('click', () => {
+    const style = window.getComputedStyle(surprise);
+
+    // Show surprise if hidden
+    if (style.display === 'none') {
+        surprise.style.display = 'block';
+        surprise.style.opacity = 0;
+        setTimeout(() => { surprise.style.opacity = 1; }, 50);
+    } else {
+        // blink effect on repeated clicks
+        surprise.style.opacity = 0.7;
+        setTimeout(() => { surprise.style.opacity = 1; }, 150);
+    }
+
+    // heart pop animation every click
+    heart.style.transform = 'scale(1.7)'; // slightly bigger pop
+    setTimeout(() => { heart.style.transform = 'scale(1)'; }, 200);
+});
+</script>
+
+<footer>
+    Made with love by Alia :)
+</footer>
+
+</body>
+</html>
+
